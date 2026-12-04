@@ -33,8 +33,15 @@
                 <!-- <p>Abre una cubierta para leer su contenido, citas y reflexiones.</p> -->
             </div>
 
-            <div class="bookcase" aria-label="Estante de libros">
+            <div class="bookcase" aria-label="Carrusel de libros">
+                <!-- These controls move one cover at a time through the single-row shelf. -->
+                <button class="shelf-control shelf-control--previous" type="button" data-shelf-direction="-1" aria-label="Mostrar el libro anterior">
+                    <span aria-hidden="true">‹</span>
+                </button>
                 <div id="book-shelf" class="book-shelf"></div>
+                <button class="shelf-control shelf-control--next" type="button" data-shelf-direction="1" aria-label="Mostrar el libro siguiente">
+                    <span aria-hidden="true">›</span>
+                </button>
                 <div class="shelf-edge" aria-hidden="true"></div>
             </div>
         </section>

@@ -33,6 +33,48 @@ export const BOOKS = [
         title: "Sobre héroes y tumbas",
         image: "data/images/Sobre heroes y tumbas.png",
         summary: "data/summaries/Sobre heroes y tumbas.md"
+    },
+    {
+        slug: "biografía-del-hambre",
+        title: "Biografía del hambre",
+        image: "data/images/Biografía del hambre.jpeg",
+        summary: "data/summaries/Biografía del hambre.md"
+    },
+    {
+        slug: "crónicas-marcianas",
+        title: "Crónicas marcianas",
+        image: "data/images/Crónicas marcianas.jpg",
+        summary: "data/summaries/Crónicas marcianas.md"
+    },
+    {
+        slug: "la-muerte-de-iván-ilich",
+        title: "La muerte de Iván Ilich",
+        image: "data/images/La muerte de Iván Ilich.jpg",
+        summary: "data/summaries/La muerte de Iván Ilich.md"
+    },
+    {
+        slug: "los-albañiles",
+        title: "Los albañiles",
+        image: "data/images/Los albañiles.jpg",
+        summary: "data/summaries/Los albañiles.md"
+    },
+    {
+        slug: "pedro-páramo",
+        title: "Pedro Páramo",
+        image: "data/images/Pedro Páramo.jpeg",
+        summary: "data/summaries/Pedro Páramo.md"
+    },
+    {
+        slug: "the-hitchhikers-guide-to-the-galaxy",
+        title: "The hitchhikers guide to the galaxy",
+        image: "data/images/The hitchhikers guide to the galaxy.jpg",
+        summary: "data/summaries/The hitchhikers guide to the galaxy.md"
+    },
+    {
+        slug: "san-manuel-bueno-martir",
+        title: "San Manuel Bueno, mártir",
+        image: "data/images/San Manuel Bueno, mártir.jpg",
+        summary: "data/summaries/San Manuel Bueno, mártir.md"
     }
 ];
 

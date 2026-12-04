@@ -13,7 +13,10 @@ const shelf = document.querySelector("#book-shelf");
 const status = document.querySelector("#notes-status");
 const noteSections = document.querySelector("#note-sections");
 const shuffleButton = document.querySelector("#shuffle-button");
+const shelfControls = document.querySelectorAll("[data-shelf-direction]");
+const HOMEPAGE_SAMPLE_SIZE = 4;
 let notePool = {};
+let activeShelfIndex = 0;
 
 /* Render every cover as a real link before the slower Markdown requests begin. */
 function renderShelf() {
@@ -25,6 +28,10 @@ function renderShelf() {
         '<span class="shelf-book__title">', escapeHtml(book.title), "</span>",
         "</a>"
     ].join("")).join("");
+
+    /* Reset the carousel to the first cover whenever the shelf is rebuilt. */
+    activeShelfIndex = 0;
+    shelf.scrollLeft = 0;
 }
 
 /* Fisher–Yates creates an unbiased copy, leaving the reusable source pool intact. */
@@ -40,13 +47,12 @@ function shuffled(items) {
 }
 
 /*
- * Each category independently chooses either two or three cards. Math.random()
- * runs again on every load (and every button press), so the amount and the notes
- * themselves change. Math.min gracefully handles categories with fewer entries.
+ * Each category independently selects four cards. The Fisher–Yates shuffle runs
+ * again on every load and every button press, so the chosen notes change while
+ * Math.min gracefully handles categories with fewer than four available notes.
  */
 function randomSample(items) {
-    const requestedAmount = Math.random() < 0.5 ? 2 : 3;
-    return shuffled(items).slice(0, Math.min(requestedAmount, items.length));
+    return shuffled(items).slice(0, Math.min(HOMEPAGE_SAMPLE_SIZE, items.length));
 }
 
 /* Keep long notebook passages readable on the homepage while preserving the source. */
@@ -63,6 +69,8 @@ function shortened(text, maximumLength = 310) {
 /* Build one paper-like card with its source cover, title and full-book destination. */
 function noteCard(annotation, sectionName) {
     const quoteMarks = sectionName === "Citas" ? '<span class="quote-mark" aria-hidden="true">“</span>' : "";
+    /* Quotes remain complete; only longer reflection previews are shortened. */
+    const displayText = sectionName === "Citas" ? annotation.text : shortened(annotation.text);
 
     return [
         '<article class="note-card note-card--', sectionName.toLowerCase(), '">',
@@ -71,7 +79,7 @@ function noteCard(annotation, sectionName) {
         "</a>",
         '<div class="note-card__body">',
         quoteMarks,
-        "<p>", escapeHtml(shortened(annotation.text)), "</p>",
+        "<p>", escapeHtml(displayText), "</p>",
         '<a class="note-card__source" href="', bookUrl(annotation.book), '">',
         escapeHtml(annotation.book.title), ' <span aria-hidden="true">›</span>',
         "</a>",
@@ -102,6 +110,35 @@ function renderRandomNotes() {
 
     status.hidden = true;
     noteSections.hidden = false;
+}
+
+/*
+ * Advance the saved active-cover index one place. Modulo arithmetic wraps the
+ * carousel at both ends, so visitors can continually rotate in either direction.
+ * Explicit scroll coordinates are used instead of scrollIntoView() because the
+ * shelf is a nested horizontal scroll container inside the wooden bookcase.
+ */
+function moveShelf(direction) {
+    const books = [...shelf.querySelectorAll(".shelf-book")];
+
+    if (!books.length) {
+        return;
+    }
+
+    activeShelfIndex = (activeShelfIndex + direction + books.length) % books.length;
+    const targetBook = books[activeShelfIndex];
+    /* Align to the first cover's left edge so even nearby visible covers advance. */
+    const leadingPosition = targetBook.offsetLeft - books[0].offsetLeft;
+    const maximumPosition = shelf.scrollWidth - shelf.clientWidth;
+    const targetPosition = Math.max(0, Math.min(leadingPosition, maximumPosition));
+
+    /*
+     * Directly assigning scrollLeft works in Firefox, Chromium and WebKit.
+     * The CSS scroll-behavior rule still supplies the smooth movement where
+     * visitors have not requested reduced motion, without relying on an
+     * options-object implementation of Element.scrollTo().
+     */
+    shelf.scrollLeft = targetPosition;
 }
 
 /* Fetch all notebooks in parallel, then label every extracted note with its book. */
@@ -135,6 +172,11 @@ shuffleButton.addEventListener("click", () => {
     renderRandomNotes();
     shuffleButton.classList.remove("is-shuffling");
     window.requestAnimationFrame(() => shuffleButton.classList.add("is-shuffling"));
+});
+
+/* Each shelf arrow requests one previous or next cover after the shelf is rendered. */
+shelfControls.forEach((control) => {
+    control.addEventListener("click", () => moveShelf(Number(control.dataset.shelfDirection)));
 });
 
 renderShelf();

@@ -18,7 +18,7 @@ Each of the images in the images folder is a book. The file name is the name of 
 You can find the annotations for the books in the folder data/summaries.
 Each of the files in the annotations folder is about a book. The file name is the name of the book. Each file has the sections of the 3 kinds of info I shared.
 
-In the main site, you should take 2-3 annotations of each kind randomly and display them there. Each time I load the page, it should take a different sample. Make the relevant comments in the code to explain how you do this random assignment. The extraction and random assignment should be done either in a python script or in some of the already used files for the web page.
+In the main site, you should take 4 annotations of each kind randomly and display them there. Each time I load the page, it should take a different sample. Make the relevant comments in the code to explain how you do this random assignment. The extraction and random assignment should be done either in a python script or in some of the already used files for the web page.
 
 All of the book images should redirect to the book page.
 
@@ -45,7 +45,7 @@ Pages:
    - Every cover must link to that book’s detail URL.
    - Include a “Notas al margen” section that displays only `Citas` and `Reflexiones`, never `Contenido`.
    - Use one vertical column of note cards, with each card below the preceding one.
-   - Each category should randomly show 2–3 available samples whenever the page loads.
+   - Each category should randomly show four available samples whenever the page loads.
    - Add a “Barajar notas” button that redraws the random samples without refetching the source files.
    - Each note card should show the originating cover and link to that book page.
 
@@ -111,18 +111,28 @@ removed and whitespace is normalized. `escapeHtml()` then escapes the text
 before it is inserted into the page, which keeps the rendered notes safe even
 when their content includes characters such as `<` or `&`.
 
+Quote samples are not shortened: their cards expand vertically to show the
+complete extracted quote. Reflection previews still use a compact length so the
+homepage remains scannable.
+
 ### Random samples
 
 The homepage intentionally displays only `Citas` and `Reflexiones`; that list
 is defined as `HOMEPAGE_SECTION_ORDER` in `js/library.js`. For each category,
-`randomSample()` in `js/home.js` chooses either two or three requested items.
-It first uses a Fisher–Yates shuffle on a copy of the available candidates, then
-returns the requested number with `slice()`. `Math.min()` means a category with
-fewer available candidates simply shows all of them instead of failing.
+`randomSample()` in `js/home.js` chooses four requested items. It first uses a
+Fisher–Yates shuffle on a copy of the available candidates, then returns the
+requested number with `slice()`. `Math.min()` means a category with fewer
+available candidates simply shows all of them instead of failing.
 
 This happens every time the homepage loads and whenever the **Barajar notas**
 button is selected. The source files are fetched only once per page load; the
 button reuses the in-memory annotation pool and performs a new random draw.
+
+The book shelf is a one-row horizontal carousel. Its controls track the active
+cover, move one book in the requested direction, and wrap at either end of the
+collection. The shelf displays up to five covers on wide screens, four on
+medium screens, and two on phones. It also supports horizontal touch swiping;
+no additional shelf level is created when books are added.
 
 ### Page rendering
 
