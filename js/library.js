@@ -75,6 +75,24 @@ export const BOOKS = [
         title: "San Manuel Bueno, mártir",
         image: "data/images/San Manuel Bueno, mártir.jpg",
         summary: "data/summaries/San Manuel Bueno, mártir.md"
+    },
+    {
+        slug: "furia",
+        title: "Furia",
+        image: "data/images/Furia.jpeg",
+        summary: "data/summaries/Furia.md"
+    },
+    {
+        slug: "the fountinhead",
+        title: "The Fountainhead",
+        image: "data/images/The Fountainhead.jpg",
+        summary: "data/summaries/The Fountainhead.md"
+    },
+    {
+        slug: "el-sol-y-el-acero",
+        title: "El Sol y el Acero",
+        image: "data/images/El Sol y el Acero.JPG",
+        summary: "data/summaries/El Sol y el Acero.md"
     }
 ];
 
